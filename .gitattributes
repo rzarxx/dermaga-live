@@ -1,0 +1,5 @@
+* text=auto
+*.bat -text
+*.ps1 -text
+*.sh text eol=lf
+*.js text eol=lf

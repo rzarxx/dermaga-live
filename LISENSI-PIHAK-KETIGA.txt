@@ -1,0 +1,11 @@
+Komponen pihak ketiga di dalam atau yang diunduh oleh Dermaga Senja
+
+PixiJS, ws, onnxruntime-node (Microsoft)      Lisensi MIT. Teksnya ada di paket masing-masing atau di
+                                              https://opensource.org/license/mit
+Fon Grandstander                              SIL Open Font License 1.1
+Kode Supertonic (Supertone Inc.)              Lisensi MIT. Alur di pintar/suara-kerja.js mengikuti kode resminya.
+Model suara Supertonic 3 (Supertone Inc.)     BigScience OpenRAIL-M. Tidak disertakan di sini, diunduh dari
+                                              https://huggingface.co/Supertone/supertonic-3
+                                              Boleh dipakai komersial. Penonton wajib diberi tahu bahwa suaranya
+                                              buatan mesin, dan suara tidak boleh dipakai untuk menipu, meniru orang
+                                              tanpa izin, atau tujuan lain yang dilarang lisensinya.

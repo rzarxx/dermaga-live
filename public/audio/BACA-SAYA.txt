@@ -1,0 +1,13 @@
+Taruh berkas suara sendiri di folder ini (mp3, wav, ogg, m4a), lalu nyalakan ulang server.
+Nama berkas menentukan suara yang diganti:
+  musik, musik-bos, suasana                (diputar berulang)
+  gift1 gift2 gift3 gift4 gift5 gift6      (enam tingkat gift)
+  bos raung marah menang kalah peti juara guntur ombak
+  lempar cebur gigit dapat langka epik legendaris tarik pukul meriam kembangapi hujanikan jaring
+  gabung follow share mulai detik
+
+Rekaman suara sendiri untuk kalimat tetap Bu Senja, awali dengan "host-" (mis. host-bos.mp3):
+  host-salam host-mulai host-ajak host-bos host-marah host-menang host-kabur host-juara
+  host-hujan host-emas host-dobel host-kunang host-bosemas host-kailsemua host-gift3 host-gift4 host-gift5 host-gift6
+Sapaan yang menyebut nama penonton tetap memakai suara AI.
+Pastikan Anda punya hak pakai atas berkasnya supaya LIVE tidak dibisukan.

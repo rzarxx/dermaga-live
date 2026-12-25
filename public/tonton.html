@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Dermaga Senja, siaran dari server</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{margin:0;height:100%;background:#1b1038;overflow:hidden;font:600 18px/1.4 "Segoe UI",system-ui,sans-serif;color:#fff3d9}video{width:100%;height:100%;object-fit:contain;display:block}#k{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px}#k[hidden]{display:none}#i{position:fixed;left:8px;top:8px;background:#120720;color:#7dffb0;padding:4px 10px;border-radius:8px;font-size:15px}#i[hidden]{display:none}#b{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);min-height:46px;padding:10px 22px;border:0;border-radius:24px;background:#ffd447;color:#43203a;font:800 16px "Segoe UI",sans-serif;cursor:pointer}#b[hidden]{display:none}</style></head>
+<body><video id="v" autoplay playsinline></video><div id="k">Menghubungkan ke server game…</div><div id="i" hidden></div><button id="b" hidden>Nyalakan suara</button>
+<script>
+/* Pemutar siaran: dipasang di TikTok LIVE Studio atau OBS. PC hanya memutar video. Tombol I menampilkan angka fps. */
+const $=i=>document.getElementById(i),v=$('v'),info=new URLSearchParams(location.search).get('info')==='1';let ws,pc,antre=[],jeda=1000,akhir=0,bingkai=0;$('i').hidden=!info;
+const kirim=o=>ws.readyState===1&&ws.send(JSON.stringify(o)),kata=t=>{$('k').textContent=t;$('k').hidden=!t};
+function tutup(){if(pc){pc.close();pc=null}}
+async function sinyal(d){
+  if(d.sdp){tutup();antre=[];pc=new RTCPeerConnection();pc.ontrack=e=>{if(v.srcObject!==e.streams[0]){v.srcObject=e.streams[0];main()}try{e.receiver.jitterBufferTarget=60}catch(x){}};pc.onicecandidate=e=>e.candidate&&kirim({kind:'sinyal',data:{ice:e.candidate}});
+    const p=pc;await p.setRemoteDescription(d.sdp);await p.setLocalDescription(await p.createAnswer());kirim({kind:'sinyal',data:{sdp:p.localDescription}});for(const i of antre.splice(0))await p.addIceCandidate(i).catch(()=>{});akhir=Date.now()}
+  else if(d.ice){if(pc&&pc.remoteDescription)await pc.addIceCandidate(d.ice).catch(()=>{});else antre.push(d.ice)}
+}
+function main(){v.muted=false;v.play().then(()=>{$('b').hidden=true}).catch(()=>{v.muted=true;v.play().catch(()=>{});$('b').hidden=false})}
+$('b').onclick=()=>{v.muted=false;v.play();$('b').hidden=true};
+function sambung(){ws=new WebSocket('ws://'+location.host+'/ws?peran=tonton');ws.onopen=()=>{jeda=1000};ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.kind==='tunggu'){tutup();kata('Server sedang menyiapkan game…')}else if(m.kind==='sinyal')sinyal(m.data).catch(console.error)};ws.onclose=()=>{tutup();kata('Server game tidak terjangkau, mencoba lagi…');setTimeout(sambung,jeda);jeda=Math.min(jeda*1.5,6000)}}
+sambung();addEventListener('keydown',e=>{if(e.key==='i'||e.key==='I')$('i').hidden=!$('i').hidden});
+setInterval(async()=>{if(ws&&ws.readyState===1)kirim({kind:'ukuran',w:innerWidth*devicePixelRatio,h:innerHeight*devicePixelRatio});if(!pc)return;let s;(await pc.getStats()).forEach(x=>{if(x.type==='inbound-rtp'&&x.kind==='video')s=x});const n=s?s.framesDecoded||0:0;if(n>bingkai||n<bingkai){akhir=Date.now();kata('')}bingkai=n;window.statistik=s&&{fps:s.framesPerSecond||0,w:s.frameWidth,h:s.frameHeight,hilang:s.framesDropped,dekoder:s.decoderImplementation};if(s)$('i').textContent=`${s.framesPerSecond||0} fps, ${s.frameWidth}x${s.frameHeight}, ${s.decoderImplementation||''}`;if(Date.now()-akhir>5000){akhir=Date.now();kirim({kind:'ulang'})}},1000);
+</script></body></html>

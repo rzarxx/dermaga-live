@@ -1,0 +1,19 @@
+{
+  "name": "dermaga-senja",
+  "version": "1.0.0",
+  "description": "Game interaktif TikTok LIVE: Dermaga Senja",
+  "main": "server.js",
+  "repository": "github:rzarxx/dermaga-live",
+  "scripts": {
+    "prestart": "node pasang.js",
+    "start": "node jalankan.js",
+    "live": "node jalankan.js --live",
+    "tiruan": "node test/tikfinity-tiruan.js",
+    "test": "node --test test/pipeline.test.js test/pintar.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" },
+  "optionalDependencies": { "onnxruntime-node": "1.31.1" },
+  "license": "MIT",
+  "private": true
+}

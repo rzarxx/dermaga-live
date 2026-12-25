@@ -1,0 +1,16 @@
+node_modules/
+node/
+# data penonton dan kunci: jangan pernah diunggah
+data/
+catatan/
+kunci.txt
+jembatan.txt
+# suara host, diunduh otomatis
+suara-model/
+.siaran-profil/
+# berkas suara sendiri, hak ciptanya belum tentu milik Anda
+public/audio/*
+!public/audio/BACA-SAYA.txt
+*.log
+.DS_Store
+Thumbs.db

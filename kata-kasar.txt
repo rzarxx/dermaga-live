@@ -1,0 +1,6 @@
+# Tambahan kata yang ingin disensor, satu kata per baris.
+# Daftar dasar (Indonesia, Jawa, Sunda, Inggris) sudah ada di dalam game.
+#   kata      = cocok sebagai kata utuh (termasuk variasi angka/huruf berulang)
+#   *kata*    = cocok di mana pun, walau menempel di kata lain
+#   +kata     = selalu diizinkan (pengecualian)
+

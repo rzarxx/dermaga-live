@@ -1,0 +1,45 @@
+{
+  "port": 3000,
+  "modeLive": false,
+  "mutu": "otomatis",
+  "fpsMaks": 60,
+  "tikfinityUrl": "ws://localhost:21213/",
+
+  "faseMancingDetik": 180,
+  "faseBosDetik": 60,
+  "fasePodiumDetik": 60,
+
+  "jedaPancingDetik": 30,
+  "jedaTarikDetik": 1.5,
+  "maksPemancing": 30,
+  "giliranDetik": 75,
+  "kekuatanBos": 1,
+
+  "likeUntukHujanIkan": 300,
+
+  "tingkatGift": [1, 10, 100, 500, 1000, 10000],
+  "durasiGift": [2, 4, 6, 8, 11, 15],
+  "giftKhusus": { "Contoh Nama Gift": 4 },
+
+  "volumeMusik": 0.45,
+  "volumeEfek": 0.8,
+  "volumeSuasana": 0.5,
+  "balonKomentar": true,
+
+  "urutanBos": ["gurita", "hiu", "naga"],
+
+  "host": true,
+  "hostSuara": "F1",
+  "volumeHost": 0.9,
+  "sutradara": true,
+  "ingatan": true,
+  "targetBersama": true,
+  "targetLike": 5000,
+  "targetShare": 20,
+  "targetFollow": 30,
+
+  "domainLokal": "dermaga.local",
+  "siaranTinggi": 1280,
+  "siaranFps": 30,
+  "siaranMbps": 10
+}
